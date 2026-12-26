@@ -9,10 +9,13 @@ assert(!/\b(fetch|sendBeacon|XMLHttpRequest|localStorage|sessionStorage|WebSocke
 const page = read('index.html')
 for (const [,url] of page.matchAll(/(?:src|href)="([^"]+)"/g)) {
   assert(files.includes(url) || url.startsWith('/altipio-rc/') ||
-    ['https://altipio.github.io/','https://github.com/altipio','https://github.com/altipio/altipio-rc'].includes(url),url)
+    ['https://altipio.github.io/','https://github.com/altipio','https://github.com/altipio/altipio-rc',
+      'https://github.com/sponsors/nicolas-albert','https://www.tipeee.com/altipio'].includes(url),url)
 }
 assert(page.includes('property="og:image" content="https://altipio.github.io/share.jpg"'))
 for (const locale of ['en','fr','de','es','it']) assert(page.includes('value="'+locale+'"'))
+assert.equal(page.match(/target="_blank" rel="noopener noreferrer"/g).length, 2)
+assert(!/<details[^>]*\bopen\b/.test(page), 'Support links stay folded until the visitor opens them')
 const image = readFileSync('site/share.jpg')
 assert(image.length < 150000 && !/Exif|XMP |Photoshop/.test(image.toString('latin1')))
 assert.equal(createHash('sha256').update(image).digest('hex'), 'e4d9fcbc8b24aaee9d7d5218da34a24c236cb29eb677d106229401c45e8e5fa5')

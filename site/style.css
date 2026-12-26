@@ -9,6 +9,13 @@ a, select { font: inherit; font-weight: 650; color: inherit; cursor: pointer }
 a { text-underline-offset: .22em; padding-block: .62rem }
 nav a { text-decoration: none }
 nav a:hover, .demo:hover { text-decoration: underline }
+.code, summary { white-space: nowrap }
+details { position: relative }
+summary { list-style: none; cursor: pointer; font-weight: 650; padding: .62rem .2rem }
+summary::-webkit-details-marker { display: none }
+summary span:first-child { color: #b9391e }
+details div { position: absolute; z-index: 2; top: 100%; right: 0; width: max-content; padding: .3rem; background: #fff; border: 1px solid #afc1ba; border-radius: .45rem }
+details div a { display: block; padding: .62rem .9rem }
 select { padding: .5rem; border: 1px solid #afc1ba; background: transparent; border-radius: .45rem }
 :focus-visible { outline: 3px solid #b9391e; outline-offset: 4px }
 main { margin-inline: 2% }
@@ -50,8 +57,13 @@ footer { font-size: clamp(.82rem,1vw,1.02rem); text-align: center; flex-wrap: wr
  footer { gap: .15rem 1rem; padding-bottom: 1.3rem }
  footer span#privacy { order: 1; width: 100%; color: #365555 }
 }
+@media (max-width: 500px) { nav .code { display: none } }
 @media (max-width: 385px) {
- nav a { display: none }
+ header { padding-inline: 3%; gap: .4rem }
+ strong { font-size: 1.12rem; gap: .35rem }
+ summary, select { font-size: .82rem }
+ nav { gap: 6px }
+ select { max-width: 6.2rem }
  .links { gap: .9rem; font-size: .86rem }
  .play { padding-inline: .85em }
  b { font-size: .67rem }
