@@ -17,6 +17,8 @@ for (const [,url] of page.matchAll(/(?:src|href)="([^"]+)"/g)) {
 assert(page.includes('property="og:image" content="https://altipio.github.io/share.jpg"'))
 for (const locale of ['en','fr','de','es','it']) assert(page.includes('value="'+locale+'"'))
 assert.equal(page.match(/target="_blank" rel="noopener noreferrer"/g).length, 10)
+// Links shown as a logo alone keep a name, for the tooltip and for screen readers.
+assert.equal(page.match(/aria-label="[^"]+"><svg viewBox="0 0 (16|24) \1" width="24" height="24" aria-hidden="true">/g).length, 9)
 assert(!/<details[^>]*\bopen\b/.test(page), 'Links stay folded until the visitor opens them')
 const image = readFileSync('site/share.jpg')
 assert(image.length < 150000 && !/Exif|XMP |Photoshop/.test(image.toString('latin1')))

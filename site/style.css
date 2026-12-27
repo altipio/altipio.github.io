@@ -15,11 +15,20 @@ summary { list-style: none; cursor: pointer; font-weight: 650; padding: .62rem .
 summary::-webkit-details-marker { display: none }
 summary span:first-child { color: #b9391e }
 summary svg { vertical-align: -.12em; color: #b9391e }
-#share[open] div { display: grid; grid-template-columns: auto auto }
-#copy { grid-column: 1 / -1; border: 0; background: none; text-align: left; padding: .62rem .9rem }
+#share[open] div { display: grid; grid-template-columns: repeat(3, 1fr); min-width: 250px }
+#copy { grid-column: 1 / -1; border: 0; background: none; text-align: left; padding: .62rem .9rem; display: flex; align-items: center; gap: .75rem }
 #copy[hidden] { display: none }
 details div { position: absolute; z-index: 2; top: 100%; right: 0; width: max-content; padding: .3rem; background: #fff; border: 1px solid #afc1ba; border-radius: .45rem }
 details div a { display: block; padding: .62rem .9rem }
+/* A logo alone. Its name comes just under it, between two rows, so that it hides no other logo. */
+#share a { position: relative; display: grid; place-items: center; height: 54px; padding: 0; border-radius: .3rem }
+#share a:hover, #copy:hover { background: #e9f1e8 }
+#share a::after {
+ content: attr(aria-label); position: absolute; z-index: 1; top: 41px; left: 50%; transform: translateX(-50%); visibility: hidden; pointer-events: none;
+ padding: 4px 7px; border-radius: 4px; background: #0c333a; color: #fff; font-size: 13px; line-height: 16px; white-space: nowrap;
+}
+#share a:hover::after, #share a:focus-visible::after { visibility: visible }
+#share a:focus-visible, #copy:focus-visible { outline-offset: -3px }
 select { padding: .5rem; border: 1px solid #afc1ba; background: transparent; border-radius: .45rem }
 :focus-visible { outline: 3px solid #b9391e; outline-offset: 4px }
 main { margin-inline: 2% }

@@ -29,6 +29,7 @@ const languages = {
 const site = 'https://altipio.github.io/'
 const share = document.getElementById('share')
 const copy = document.getElementById('copy')
+const copyLabel = copy.lastElementChild
 const pages = [...share.querySelectorAll('a')].map(link => [link, link.getAttribute('href')])
 const picker = document.getElementById('lang')
 const has = code => Object.prototype.hasOwnProperty.call(languages, code)
@@ -42,8 +43,8 @@ function show(code, explicit) {
   const ids = ['type','about','fly','watch','tools','guide','privacy','source','give','send']
   const [message, copyText, , mail] = text.slice(ids.length)
   share.firstElementChild.setAttribute('aria-label', text[ids.length - 1])
-  copy.textContent = copyText
-  document.getElementById('mail').textContent = mail
+  copyLabel.textContent = copyText
+  document.getElementById('mail').setAttribute('aria-label', mail)
   for (const [link, href] of pages)
     link.setAttribute('href', href.replace(encodeURIComponent(languages.en[11]), () => encodeURIComponent(message)))
   ids.forEach((id, i) => { document.getElementById(id).textContent = text[i] })
@@ -70,7 +71,7 @@ share.firstElementChild.addEventListener('click', async e => {
   }
 })
 copy.hidden = !navigator.clipboard
-copy.onclick = () => navigator.clipboard.writeText(site).then(() => { copy.textContent = languages[picker.value][13] + ' ✓' }, () => {})
+copy.onclick = () => navigator.clipboard.writeText(site).then(() => { copyLabel.textContent = languages[picker.value][13] + ' ✓' }, () => {})
 // The links fold with Escape or a click elsewhere. Without scripts the buttons still work.
 for (const box of [share, document.getElementById('support')]) {
   addEventListener('click', e => { if (!box.contains(e.target)) box.open = false })
