@@ -15,7 +15,15 @@ for (const [,url] of page.matchAll(/(?:src|href)="([^"]+)"/g)) {
       'https://github.com/sponsors/nicolas-albert','https://www.tipeee.com/altipio'].includes(url) || shared.test(url),url)
 }
 assert(page.includes('property="og:image" content="https://altipio.github.io/share.jpg"'))
-for (const locale of ['en','fr','de','es','it']) assert(page.includes('value="'+locale+'"'))
+// Every language has every text, and nothing else than its entry adds one.
+const languages = Function(read('language.js').match(/^const languages = \{[\s\S]*?^\}/m)[0] + '; return languages')()
+for (const locale of ['en','fr']) assert(languages[locale], locale)
+for (const [code, texts] of Object.entries(languages)) {
+  assert.equal(new Intl.Locale(code).language, code.split('-')[0])
+  assert.equal(texts.length, languages.en.length, code + ': a text is missing or in excess')
+  assert(texts.every(text => typeof text === 'string' && text.trim()), code + ': empty text')
+  assert(['ltr','rtl'].includes(texts[1]), code)
+}
 assert.equal(page.match(/target="_blank" rel="noopener noreferrer"/g).length, 10)
 // Links shown as a logo alone keep a name, for the tooltip and for screen readers.
 assert.equal(page.match(/aria-label="[^"]+"><svg viewBox="0 0 (16|24) \1" width="24" height="24" aria-hidden="true">/g).length, 9)

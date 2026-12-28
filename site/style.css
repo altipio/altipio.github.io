@@ -16,9 +16,9 @@ summary::-webkit-details-marker { display: none }
 summary span:first-child { color: #b9391e }
 summary svg { vertical-align: -.12em; color: #b9391e }
 #share[open] div { display: grid; grid-template-columns: repeat(3, 1fr); min-width: 250px }
-#copy { grid-column: 1 / -1; border: 0; background: none; text-align: left; padding: .62rem .9rem; display: flex; align-items: center; gap: .75rem }
+#copy { grid-column: 1 / -1; border: 0; background: none; text-align: start; padding: .62rem .9rem; display: flex; align-items: center; gap: .75rem }
 #copy[hidden] { display: none }
-details div { position: absolute; z-index: 2; top: 100%; right: 0; width: max-content; padding: .3rem; background: #fff; border: 1px solid #afc1ba; border-radius: .45rem }
+details div { position: absolute; z-index: 2; top: 100%; inset-inline-end: 0; width: max-content; padding: .3rem; background: #fff; border: 1px solid #afc1ba; border-radius: .45rem }
 details div a { display: block; padding: .62rem .9rem }
 /* A logo alone. Its name comes just under it, between two rows, so that it hides no other logo. */
 #share a { position: relative; display: grid; place-items: center; height: 54px; padding: 0; border-radius: .3rem }
@@ -37,9 +37,9 @@ section {
  background: radial-gradient(ellipse at 10% 12%,#f0f8e9,transparent 58%),linear-gradient(180deg,#8ecfdc,#fff5d4 87%);
  display: flex; align-items: center; min-height: min(76svh, 65vw); padding: 6vw 0 16vw;
 }
-.copy { margin-left: 6%; width: 43%; z-index: 1 }
+.copy { margin-inline-start: 6%; width: 43%; z-index: 1 }
 b { font-size: clamp(.74rem,1.08vw,1.12rem); text-transform: uppercase; letter-spacing: .14em; color: #225d5e }
-b::before { content: ''; display: inline-block; vertical-align: middle; width: 2.25em; margin-right: .75em; border-top: 3px solid #e65334 }
+b::before { content: ''; display: inline-block; vertical-align: middle; width: 2.25em; margin-inline-end: .75em; border-top: 3px solid #e65334 }
 h1 { margin: .14em 0 .24em -.05em; font-size: min(8.15vw, 158px); letter-spacing: -.075em; line-height: 1.06 }
 p { font-size: clamp(1.1rem,1.52vw,1.65rem); max-width: 35ch; margin: 0; line-height: 1.52; text-wrap: pretty }
 .links { gap: .5rem 1.8vw; flex-wrap: wrap; margin-block: clamp(1rem,2.4vw,2.5rem) 1rem; font-size: clamp(1rem,1.33vw,1.4rem) }
@@ -50,7 +50,7 @@ p { font-size: clamp(1.1rem,1.52vw,1.65rem); max-width: 35ch; margin: 0; line-he
 .demo span:first-child { font-size: .75em }
 small { display: block; font-size: clamp(.81rem,1.04vw,1.1rem); color: #355858 }
 .plane, .field { position: absolute; height: auto; pointer-events: none }
-.plane { right: 1%; width: 53%; top: 41%; transform: translateY(-50%) }
+.plane { inset-inline-end: 1%; width: 53%; top: 41%; transform: translateY(-50%) }
 .field { bottom: 0; width: 100%; left: 0; z-index: -1 }
 footer { font-size: clamp(.82rem,1vw,1.02rem); text-align: center; flex-wrap: wrap }
 @media (min-width:1920px) { section { padding-block: 115px 308px } }
@@ -65,7 +65,7 @@ footer { font-size: clamp(.82rem,1vw,1.02rem); text-align: center; flex-wrap: wr
  p { margin: auto; font-size: 1rem }
  .links { justify-content: center; gap: 1.4rem; margin-block: 1.1rem .75rem }
  .play { padding: .8em 1.1em }
- .plane { position: relative; width: min(94%, 420px); transform: none; right: auto; margin: 0 auto -6vw }
+ .plane { position: relative; width: min(94%, 420px); transform: none; inset-inline-end: auto; margin: 0 auto -6vw }
  .field { width: 160%; left: -44% }
  footer { gap: .15rem 1rem; padding-bottom: 1.3rem }
  footer span#privacy { order: 1; width: 100%; color: #365555 }
@@ -78,7 +78,7 @@ footer { font-size: clamp(.82rem,1vw,1.02rem); text-align: center; flex-wrap: wr
  #share summary { padding-inline: .5rem }
  #share { position: static }
  header { position: relative }
- #share div { right: 5% }
+ #share div { inset-inline-end: 5% }
 }
 @media (max-width: 385px) {
  header { padding-inline: 3%; gap: .4rem }
